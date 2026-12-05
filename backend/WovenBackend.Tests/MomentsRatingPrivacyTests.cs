@@ -107,6 +107,8 @@ public class MomentsRatingPrivacyTests
         public Task UpdateVisualPreferenceAsync(int userId, CancellationToken ct = default) => Task.CompletedTask;
         public Task<string?> GetBestPhotoUrlAsync(int viewerUserId, int candidateUserId, CancellationToken ct = default) =>
             Task.FromResult<string?>(null);
+        public Task<string[]> GetPersonalizedPhotosAsync(int viewerUserId, int candidateUserId, int count = 3, CancellationToken ct = default) =>
+            Task.FromResult(Array.Empty<string>());
     }
 
     private sealed class NoOpAnalytics : IAnalyticsService
